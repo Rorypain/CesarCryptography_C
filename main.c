@@ -16,9 +16,9 @@ int main(int argc, char **argv) {
       fprintf(stderr, "%s : not enough parameters\n", argv[1]);
       return EXIT_FAILURE;
     }
-    char test[] = "Je suis un mEssage";
+    char test[] = "a";
     printf("%s\n", test);
-    if (cesar_crypt_char(test, "toto") != 0) {
+    if (cesar_crypt_char(test, "toto", strlen("toto")) != 0) {
       fprintf(stderr, "Error during encryption");
       return EXIT_FAILURE;
     }

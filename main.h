@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <stddef.h>
 #include <time.h>
 #include "cesar.c"
 
@@ -8,4 +7,4 @@
 //
 //
 //
-int cesar_crypt_char(char *s, const char *cle);
+int cesar_crypt_char(char *s, const char *cle, size_t size_key);

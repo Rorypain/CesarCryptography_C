@@ -1,56 +1,40 @@
-#define ASCII_A_MAJ 65
-#define ASCII_Z_MAJ 90
-#define ASCII_A_LOW 97
-#define ASCII_Z_LOW 122
+#include <stddef.h>
+
+#define ASCII_MIN 65
+#define ASCII_MAX 122
 
 //
 //
 //
 //
-static char cesar_crypt_aux(char s, char cle) {
-  int dec = 0;
-  if (cle >= ASCII_A_MAJ && cle <= ASCII_Z_MAJ) {
-    dec = cle - ASCII_A_MAJ;
-  } else if (cle >= ASCII_A_LOW && cle <= ASCII_Z_LOW) {
-    dec = cle - ASCII_A_LOW;
-  } else {
-    dec = cle % 26;
-    if (dec < 0) {
-      dec += 26;
-    }
+static int cesar_crypt_aux(char *s, const char *cle) {
+  unsigned int c = (unsigned char) *s + (unsigned char) *cle;
+  if (c < ASCII_MIN || c > ASCII_MAX) {
+    c = (c - 'A') % 58 + 'A';
   }
-  if (s >= ASCII_A_MAJ && s <= ASCII_Z_MAJ) {
-    int pos = (s - ASCII_A_MAJ + dec) % 26;
-    return (char) (ASCII_A_MAJ + pos);
-  }
-  if (s >= ASCII_A_LOW && s <= ASCII_Z_LOW) {
-    int pos = (s - ASCII_A_LOW + dec) % 26;
-    return (char) (ASCII_A_LOW + pos);
-  }
-  return s;
+  *s = (char) c;
+  return 0;
 }
 
 //
 //
 //
 //
-int cesar_crypt_char(char *s, const char *cle) {
-  if (s == NULL) {
+int cesar_crypt_char(char *s, const char *cle, size_t size_key) {
+  if (s == nullptr) {
     return -1;
   }
-  if (cle == NULL) {
+  if (cle == nullptr) {
     return -2;
   }
-  if (cle[0] == '\0') {
+  if (*cle == '\0') {
     return -3;
   }
-  size_t k = 0;
-  for (size_t i = 0; s[i] != '\0'; ++i) {
-    if (cle[k] == '\0') {
-      k = 0;
-    }
-    s[i] = cesar_crypt_aux(s[i], cle[k]);
-    ++k;
+  int r = 0;
+  char *p = s;
+  while (*p != '\0' && r == 0) {
+    r = cesar_crypt_aux(p, cle + (((size_t) (p - s)) % size_key));
+    ++p;
   }
-  return 0;
+  return r;
 }
