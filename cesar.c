@@ -6,14 +6,14 @@
 // cesar_crypt_aux :
 //    Chiffre sur place le caractère pointé par s en y ajoutant la valeur non
 // signée pointée par cle, si la somme sort de [ASCII_MIN, ASCII_MAX], replie le
-// résultat modulo 58 à partir de 'A'. Renvoie toujours 0.
-static int cesar_crypt_aux(char *s, const char *cle) {
+// résultat modulo 58 à partir de 'A'. Ne renvoie rien.
+static void cesar_crypt_aux(char *s, const char *cle) {
   unsigned int c = (unsigned char) *s + (unsigned char) *cle;
   if (c < ASCII_MIN || c > ASCII_MAX) {
     c = (c - 'A') % 58 + 'A';
   }
   *s = (char) c;
-  return 0;
+  return;
 }
 
 int cesar_crypt_char(char *s, const char *cle, size_t size_key) {
@@ -26,11 +26,13 @@ int cesar_crypt_char(char *s, const char *cle, size_t size_key) {
   if (*cle == '\0') {
     return -3;
   }
-  int r = 0;
   char *p = s;
-  while (*p != '\0' && r == 0) {
-    r = cesar_crypt_aux(p, cle + (((size_t) (p - s)) % size_key));
+  while (*p != '\0') {
+    cesar_crypt_aux(p, cle + (((size_t) (p - s)) % size_key));
     ++p;
   }
-  return r;
+  if (*p != '\0') {
+    return 1;
+  }
+  return 0;
 }
